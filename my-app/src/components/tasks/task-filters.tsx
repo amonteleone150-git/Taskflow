@@ -20,14 +20,15 @@ export function TaskFilters({
   onClearCompleted,
 }: TaskFiltersProps) {
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3">
-      <div className="flex items-center gap-0.5 rounded-lg bg-surface-muted p-1">
+    <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-3">
+      <div className="grid grid-cols-3 gap-0.5 rounded-lg bg-surface-muted p-1 sm:inline-flex sm:grid-cols-none">
         {filters.map((item) => (
           <button
             key={item.value}
             type="button"
             onClick={() => onFilterChange(item.value)}
-            className={`rounded px-3 py-1.5 text-sm font-medium transition-colors ${
+            aria-pressed={filter === item.value}
+            className={`min-h-10 rounded px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:min-h-0 sm:py-1.5 ${
               filter === item.value
                 ? "bg-primary-soft text-accent"
                 : "text-muted-strong hover:bg-surface hover:text-foreground"
@@ -41,7 +42,7 @@ export function TaskFilters({
         type="button"
         onClick={onClearCompleted}
         disabled={completed === 0}
-        className="rounded-lg px-3 py-1.5 text-sm font-medium text-muted transition-colors hover:bg-error-soft hover:text-error disabled:pointer-events-none disabled:opacity-40"
+        className="min-h-10 rounded-lg px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-error-soft hover:text-error focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-error disabled:pointer-events-none disabled:opacity-40 sm:min-h-0 sm:py-1.5"
       >
         Elimina completate
       </button>

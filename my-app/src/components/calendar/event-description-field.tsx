@@ -23,6 +23,7 @@ export function EventDescriptionField({
         onChange={(e) => onChange(e.target.value)}
         rows={3}
         placeholder="Note opzionali..."
+        className="min-h-24"
       />
     </div>
   );

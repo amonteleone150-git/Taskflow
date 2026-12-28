@@ -34,7 +34,7 @@ export function TaskBoard({ userId }: { userId: string }) {
   } = useTasks(userId);
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-5 sm:gap-6">
       <TaskForm
         title={title}
         onTitleChange={setTitle}
@@ -77,7 +77,7 @@ export function TaskBoard({ userId }: { userId: string }) {
       )}
 
       {loaded && visible.length === 0 && (
-        <p className="rounded-lg border border-dashed border-border bg-surface py-12 text-center text-sm text-muted">
+        <p className="rounded-lg border border-dashed border-border bg-surface px-4 py-10 text-center text-sm text-muted sm:py-12">
           Nessuna attività qui. Aggiungine una per iniziare! ✨
         </p>
       )}

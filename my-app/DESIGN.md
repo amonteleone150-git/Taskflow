@@ -130,7 +130,7 @@ Defined in `src/components/ui/text-field.tsx` (`TextField`, `Textarea`,
 - **Filter tabs**: segmented control on `surface-muted`; active item uses
   `bg-primary-soft text-accent`.
 - **Event colors**: blue, green, yellow, red, purple, pink, orange, teal via
-  `eventColorOptions`; each event color is shown in the picker and legend.
+  `eventColorOptions`; each event color is shown in the picker.
 
 ### Lists and checkboxes
 
@@ -153,6 +153,22 @@ FullCalendar views are styled through `src/components/calendar/fullcalendar.css`
 using the same semantic tokens: borders, surface backgrounds, today highlight,
 event chips, list/agenda rows, popovers and weekday headers all follow light
 and dark themes.
+
+### Mobile
+
+- Header: su schermi piccoli logo, tema e pulsante hamburger; il menu si apre
+  sotto l'header con le voci di navigazione impilate e le azioni account, e si
+  chiude al cambio pagina o con Escape. Su `sm+` torna la navigazione orizzontale.
+- Touch target: controlli interattivi almeno 40–44px su mobile, input e
+  selettori 44px (`h-11`) con testo 16px per evitare lo zoom automatico su iOS.
+- Task: checkbox e azioni più grandi, chip priorità compatta, form con
+  selettore e pulsante sulla stessa riga.
+- Calendario: toolbar impilata con viste a griglia, celle e righe agenda più
+  alte, popover limitato alla viewport.
+- Modale eventi: bottom sheet su mobile con area contenuti scorrevole, azioni
+  fisse in basso e chiusura con tap sullo sfondo o tasto Escape.
+- Spaziature e tipografia dei titoli si riducono di un gradino su mobile
+  (`p-5`, `text-2xl`) mantenendo invariate le proporzioni su `sm+`.
 
 ### Theme
 

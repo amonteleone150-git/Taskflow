@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes } from "react";
 export type IconButtonVariant = "ghost" | "muted" | "action" | "danger";
 
 const base =
-  "inline-flex h-8 w-8 items-center justify-center rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40";
+  "inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-40 sm:h-8 sm:w-8";
 
 const variants: Record<IconButtonVariant, string> = {
   ghost: "text-muted-strong hover:bg-surface-muted hover:text-foreground",

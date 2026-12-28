@@ -10,8 +10,8 @@ export default function ErrorPage({
   reset: () => void;
 }) {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center px-4 py-16">
-      <div className={`${cardSurface} w-full max-w-md p-8 text-center`}>
+    <div className="flex flex-1 flex-col items-center justify-center px-4 py-12 sm:py-16">
+      <div className={`${cardSurface} w-full max-w-md p-6 text-center sm:p-8`}>
         <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-error">
           Errore
         </span>
@@ -22,7 +22,7 @@ export default function ErrorPage({
           Si è verificato un errore imprevisto. Puoi riprovare subito.
         </p>
         <div className="mt-6 flex justify-center">
-          <Button type="button" size="sm" onClick={reset}>
+          <Button type="button" size="responsive" onClick={reset}>
             Riprova
           </Button>
         </div>

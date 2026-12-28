@@ -12,8 +12,8 @@ export function AccountCard({ user }: AccountCardProps) {
   const initial = user.name.trim().charAt(0).toUpperCase() || "?";
 
   return (
-    <section className={`${cardSurface} p-6`}>
-      <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
+    <section className={`${cardSurface} p-5 sm:p-6`}>
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
         <div className="flex items-center gap-4">
           <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-primary-soft font-display text-lg font-bold text-accent">
             {initial}

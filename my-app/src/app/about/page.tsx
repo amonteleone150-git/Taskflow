@@ -4,27 +4,27 @@ import { cardSurface } from "@/components/ui/card";
 
 export default function AboutPage() {
   return (
-    <div className="flex flex-1 flex-col items-center px-4 py-10">
-      <div className="w-full max-w-3xl space-y-8">
+    <div className="flex flex-1 flex-col items-center px-4 py-8 sm:py-10">
+      <div className="w-full max-w-3xl space-y-6 sm:space-y-8">
         <header className="text-center">
-          <h1 className="mb-4 font-display text-3xl font-bold tracking-[0.01em] text-foreground">
+          <h1 className="mb-3 font-display text-2xl font-bold tracking-[0.01em] text-foreground sm:mb-4 sm:text-3xl">
             Info
           </h1>
-          <p className="text-lg leading-[1.7] text-muted">
+          <p className="text-base leading-[1.7] text-muted sm:text-lg">
             Taskflow è una piccola applicazione per la gestione delle attività
             quotidiane, costruita per imparare Next.js, React e Tailwind CSS.
           </p>
         </header>
 
-        <section className={`${cardSurface} p-6`}>
-          <h2 className="mb-4 font-display text-[22px] font-semibold tracking-[0.01em] text-foreground">
+        <section className={`${cardSurface} p-5 sm:p-6`}>
+          <h2 className="mb-4 font-display text-xl font-semibold tracking-[0.01em] text-foreground sm:text-[22px]">
             Caratteristiche
           </h2>
-          <ul className="space-y-3 text-[15px] leading-[1.7] text-muted">
+          <ul className="space-y-3 text-sm leading-[1.7] text-muted sm:text-[15px]">
             <FeatureItem>Aggiunta attività con priorità (bassa, media, alta)</FeatureItem>
             <FeatureItem>Filtro per stato: tutte, da fare, completate</FeatureItem>
             <FeatureItem>Modifica inline con doppio click</FeatureItem>
-            <FeatureItem>Caledario integrato</FeatureItem>
+            <FeatureItem>Calendario integrato</FeatureItem>
             <FeatureItem>Persistenza nel localStorage, separata per account</FeatureItem>
             <FeatureItem>Registrazione, accesso e sessione protetta</FeatureItem>
             <FeatureItem>Tema chiaro/scuro con preferenza salvata</FeatureItem>
@@ -32,11 +32,11 @@ export default function AboutPage() {
           </ul>
         </section>
 
-        <section className={`${cardSurface} p-6`}>
-          <h2 className="mb-4 font-display text-[22px] font-semibold tracking-[0.01em] text-foreground">
+        <section className={`${cardSurface} p-5 sm:p-6`}>
+          <h2 className="mb-4 font-display text-xl font-semibold tracking-[0.01em] text-foreground sm:text-[22px]">
             Tecnologie
           </h2>
-          <ul className="space-y-2.5 text-[15px] leading-[1.7] text-muted">
+          <ul className="space-y-2.5 text-sm leading-[1.7] text-muted sm:text-[15px]">
             <li>
               <strong className="font-medium text-foreground">Next.js 16</strong>{" "}
               — App Router, Server Components
@@ -64,13 +64,16 @@ export default function AboutPage() {
           </ul>
         </section>
 
-        <section className={`${cardSurface} p-6 text-center`}>
-          <p className="text-[15px] leading-[1.7] text-muted">
+        <section className={`${cardSurface} p-5 text-center sm:p-6`}>
+          <p className="text-sm leading-[1.7] text-muted sm:text-[15px]">
             Progetto didattico per esplorare le basi dello sviluppo full-stack
             moderno.
           </p>
           <div className="mt-4">
-            <Link href="/tasks" className={buttonClass({ size: "sm" })}>
+            <Link
+              href="/tasks"
+              className={buttonClass({ size: "responsive" })}
+            >
               Vai alle attività →
             </Link>
           </div>

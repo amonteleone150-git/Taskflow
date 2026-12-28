@@ -18,20 +18,20 @@ export function DashboardCard({
 }: DashboardCardProps) {
   return (
     <article
-      className={`${cardSurface} group flex flex-col p-6 transition-shadow hover:shadow-medium`}
+      className={`${cardSurface} group flex flex-col p-5 transition-shadow sm:p-6 sm:hover:shadow-medium`}
     >
-      <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-primary-soft text-accent">
+      <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary-soft text-accent sm:mb-4 sm:h-11 sm:w-11">
         {icon}
       </div>
-      <h2 className="mb-2 font-display text-[22px] font-semibold leading-[1.3] tracking-[0.01em] text-foreground">
+      <h2 className="mb-2 font-display text-xl font-semibold leading-[1.3] tracking-[0.01em] text-foreground sm:text-[22px]">
         {title}
       </h2>
-      <p className="mb-6 flex-1 text-sm leading-[1.6] text-muted">
+      <p className="mb-5 flex-1 text-sm leading-[1.6] text-muted sm:mb-6">
         {description}
       </p>
       <Link
         href={href}
-        className="inline-flex items-center gap-2 text-sm font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className="inline-flex min-h-10 items-center gap-2 self-start text-sm font-semibold text-accent hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:min-h-0"
       >
         {linkLabel}
         <span

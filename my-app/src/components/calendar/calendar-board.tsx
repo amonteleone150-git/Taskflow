@@ -7,7 +7,6 @@ import interactionPlugin from "@fullcalendar/interaction";
 import listPlugin from "@fullcalendar/list";
 import "./fullcalendar.css";
 import { CalendarToolbar } from "@/components/calendar/calendar-toolbar";
-import { ColorLegend } from "@/components/calendar/color-legend";
 import { EventModal } from "@/components/calendar/event-modal";
 import { cardSurface } from "@/components/ui/card";
 import { useCalendarEvents } from "@/components/calendar/use-calendar-events";
@@ -62,7 +61,7 @@ export function CalendarBoard({ userId }: { userId: string }) {
   }
 
   return (
-    <div className="flex flex-col gap-4 sm:gap-6">
+    <div className="flex flex-col gap-3 sm:gap-6">
       {/* Toolbar personalizzata */}
       <CalendarToolbar
         view={view}
@@ -103,8 +102,6 @@ export function CalendarBoard({ userId }: { userId: string }) {
           datesSet={handleDatesSet}
         />
       </div>
-
-      <ColorLegend />
 
       {/* Modal per creare/modificare eventi */}
       {modalOpen && (

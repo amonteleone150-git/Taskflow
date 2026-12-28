@@ -20,8 +20,8 @@ export function LogoutButton({
 
   const sizeClasses =
     size === "md"
-      ? "h-[38px] px-5 text-sm"
-      : "h-8 px-2.5 text-sm";
+      ? "h-11 px-5 text-sm sm:h-[38px]"
+      : "h-10 shrink-0 px-2.5 text-sm sm:h-8";
 
   const baseVariantClasses =
     variant === "secondary"

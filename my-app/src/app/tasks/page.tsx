@@ -12,9 +12,9 @@ export default async function TasksPage() {
   const user = await requireUser();
 
   return (
-    <div className="flex flex-1 flex-col items-center px-4 py-10">
+    <div className="flex flex-1 flex-col items-center px-4 py-8 sm:py-10">
       <div className="w-full max-w-3xl">
-        <h1 className="mb-8 text-center font-display text-3xl font-bold tracking-[0.01em] text-foreground">
+        <h1 className="mb-6 text-center font-display text-2xl font-bold tracking-[0.01em] text-foreground sm:mb-8 sm:text-3xl">
           Attività
         </h1>
         <TaskBoard userId={user.id} />

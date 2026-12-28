@@ -14,9 +14,9 @@ export function Features() {
 function FeatureCard({ feature }: { feature: typeof features[0] }) {
   return (
     <article
-      className={`${cardSurface} group p-6 transition-shadow hover:shadow-medium`}
+      className={`${cardSurface} group p-5 transition-shadow sm:p-6 sm:hover:shadow-medium`}
     >
-      <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-primary-soft text-accent">
+      <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-lg bg-primary-soft text-accent sm:mb-4 sm:h-11 sm:w-11">
         {feature.icon}
       </div>
       <h3 className="mb-2 font-display text-base font-semibold tracking-[0.01em] text-foreground">

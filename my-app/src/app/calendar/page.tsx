@@ -14,11 +14,11 @@ export default async function CalendarPage() {
   return (
     <div className="flex flex-1 flex-col items-center px-3 py-6 sm:px-4 sm:py-10">
       <div className="w-full max-w-5xl">
-        <header className="mb-6 text-center sm:mb-8">
+        <header className="mb-4 text-center sm:mb-8">
           <h1 className="mb-2 font-display text-2xl font-bold tracking-[0.01em] text-foreground sm:mb-4 sm:text-3xl">
             Calendario
           </h1>
-          <p className="px-2 text-base leading-[1.7] text-muted sm:text-lg">
+          <p className="px-2 text-sm leading-[1.7] text-muted sm:text-lg">
             Gestisci i tuoi eventi con viste mensile, settimanale, giornaliera e
             agenda.
           </p>

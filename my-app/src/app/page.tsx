@@ -4,8 +4,8 @@ import { CTA } from "@/components/home/home-cta";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center py-16 px-4">
-      <main className="w-full max-w-3xl space-y-12">
+    <div className="flex flex-1 flex-col items-center justify-center px-4 py-10 sm:py-16">
+      <main className="w-full max-w-3xl space-y-10 sm:space-y-12">
         <Hero />
         <Features />
         <CTA />

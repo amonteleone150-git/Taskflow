@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Fira_Code, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
-import { InlineScript } from "@/components/inline-script";
+import { ThemeScript } from "@/components/theme-script";
 import { SiteHeader } from "@/components/layout/site-header";
 
 const inter = Inter({
@@ -51,6 +51,7 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: light)", color: "#fafafa" },
     { media: "(prefers-color-scheme: dark)", color: "#09090b" },
   ],
+  viewportFit: "cover",
 };
 
 // Applicato prima del paint per evitare il flash di tema errato.
@@ -63,13 +64,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${inter.variable} ${plusJakartaSans.variable} ${firaCode.variable} h-full antialiased`}
     >
-      <head>
-        <InlineScript html={themeScript} />
-      </head>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
+        <ThemeScript html={themeScript} />
         <SiteHeader />
         <div className="flex flex-1 flex-col">{children}</div>
-        <footer className="border-t border-border-subtle py-6 text-center text-xs tracking-[0.02em] text-subtle">
+        <footer className="border-t border-border-subtle px-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-6 text-center text-xs tracking-[0.02em] text-subtle sm:pb-6">
           Costruito con Next.js e Tailwind CSS
         </footer>
       </body>

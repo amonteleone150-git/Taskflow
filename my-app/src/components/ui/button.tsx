@@ -26,7 +26,7 @@ const variants: Record<ButtonVariant, string> = {
 
 const sizes: Record<ButtonSize, string> = {
   sm: "h-[38px] px-5 text-sm",
-  md: "h-[42px] px-5 text-sm",
+  md: "h-11 px-5 text-sm sm:h-[42px]",
   lg: "h-[46px] px-7 text-sm",
   responsive: "h-11 w-full px-5 text-sm sm:h-[38px] sm:w-auto",
 };

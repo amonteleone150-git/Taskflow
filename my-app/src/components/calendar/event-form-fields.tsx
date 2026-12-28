@@ -58,14 +58,14 @@ export function EventBasicsFields({
       </div>
 
       <div className="flex items-center gap-3">
-        <label className="flex cursor-pointer items-center gap-2">
+        <label className="flex min-h-10 cursor-pointer items-center gap-2.5 sm:min-h-0 sm:gap-2">
           <input
             type="checkbox"
             checked={formData.allDay}
             onChange={(e) =>
               onFormChange({ ...formData, allDay: e.target.checked })
             }
-            className="h-4 w-4 rounded-[4px] border-[1.5px] border-input-hover accent-primary"
+            className="h-5 w-5 rounded-[4px] border-[1.5px] border-input-hover accent-primary sm:h-4 sm:w-4"
           />
           <span className="text-sm text-foreground">Tutto il giorno</span>
         </label>

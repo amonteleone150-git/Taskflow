@@ -13,13 +13,13 @@ export function EventColorPicker({ value, onChange }: EventColorPickerProps) {
       <label className="mb-2 block text-sm font-medium text-muted-strong">
         Colore
       </label>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2.5 sm:gap-2">
         {eventColorOptions.map((opt) => (
           <button
             key={opt.value}
             type="button"
             onClick={() => onChange(opt.value)}
-            className={`relative h-8 w-8 rounded-full transition-transform sm:h-9 sm:w-9 ${opt.bg} ${
+            className={`relative h-10 w-10 rounded-full transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:h-9 sm:w-9 ${opt.bg} ${
               value === opt.value
                 ? "scale-105 ring-2 ring-primary ring-offset-2 ring-offset-surface"
                 : ""

@@ -42,7 +42,7 @@ export function ThemeToggle() {
       aria-label={isDark ? "Attiva tema chiaro" : "Attiva tema scuro"}
       title={isDark ? "Tema chiaro" : "Tema scuro"}
       onClick={() => setTheme(isDark ? "light" : "dark")}
-      className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-muted-strong transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+      className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-muted-strong transition-colors hover:bg-surface-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:h-8 sm:w-8"
     >
       <MoonIcon className="h-4 w-4 dark:hidden" />
       <SunIcon className="hidden h-4 w-4 dark:block" />

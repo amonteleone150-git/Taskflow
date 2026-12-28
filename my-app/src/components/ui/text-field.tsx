@@ -6,7 +6,7 @@ import type {
 } from "react";
 
 const fieldBase =
-  "h-[42px] w-full rounded-lg border bg-surface px-3.5 text-sm text-foreground outline-none transition-colors placeholder:text-subtle disabled:cursor-not-allowed disabled:border-border-subtle disabled:bg-background disabled:text-subtle";
+  "h-11 w-full min-w-0 max-w-full rounded-lg border bg-surface px-3.5 text-base text-foreground outline-none transition-colors placeholder:text-subtle disabled:cursor-not-allowed disabled:border-border-subtle disabled:bg-background disabled:text-subtle sm:h-[42px] sm:text-sm";
 
 const normalBorder =
   "border-border hover:border-input-hover focus:border-primary focus:shadow-[0_0_0_1px_var(--primary)]";
@@ -17,10 +17,10 @@ const errorBorder =
 export const inputClass = `${fieldBase} ${normalBorder}`;
 
 export const selectClass =
-  "h-[42px] rounded-lg border border-border bg-surface px-3 text-sm text-foreground outline-none transition-colors hover:border-input-hover focus:border-primary focus:shadow-[0_0_0_1px_var(--primary)] disabled:cursor-not-allowed disabled:border-border-subtle disabled:bg-background disabled:text-subtle";
+  "h-11 min-w-0 max-w-full rounded-lg border border-border bg-surface px-3 text-base text-foreground outline-none transition-colors hover:border-input-hover focus:border-primary focus:shadow-[0_0_0_1px_var(--primary)] disabled:cursor-not-allowed disabled:border-border-subtle disabled:bg-background disabled:text-subtle sm:h-[42px] sm:text-sm";
 
 export const textareaClass =
-  "w-full resize-none rounded-lg border border-border bg-surface px-3.5 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-subtle hover:border-input-hover focus:border-primary focus:shadow-[0_0_0_1px_var(--primary)]";
+  "w-full min-w-0 max-w-full resize-none rounded-lg border border-border bg-surface px-3.5 py-2.5 text-base text-foreground outline-none transition-colors placeholder:text-subtle hover:border-input-hover focus:border-primary focus:shadow-[0_0_0_1px_var(--primary)] sm:text-sm";
 
 type TextFieldProps = Omit<
   InputHTMLAttributes<HTMLInputElement>,
@@ -61,7 +61,7 @@ export function TextField({
       : undefined;
 
   return (
-    <div className={`space-y-1.5 ${containerClassName}`.trim()}>
+    <div className={`min-w-0 space-y-1.5 ${containerClassName}`.trim()}>
       <label
         htmlFor={id}
         className={
