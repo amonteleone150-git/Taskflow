@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { createId, type Filter, type Priority, type Task } from "@/lib/tasks";
 import {
   filterTasks,
@@ -20,10 +20,6 @@ export function useTasks(userId: string) {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draftTitle, setDraftTitle] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    setEditingId(null);
-  }, [userId]);
 
   function addTask(event: React.FormEvent) {
     event.preventDefault();

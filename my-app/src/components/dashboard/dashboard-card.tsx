@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { cardSurface } from "@/components/ui/card";
 
 type DashboardCardProps = {
   title: string;
@@ -16,7 +17,9 @@ export function DashboardCard({
   icon,
 }: DashboardCardProps) {
   return (
-    <article className="group flex flex-col rounded-lg border border-border-subtle bg-surface p-6 shadow-subtle transition-shadow hover:shadow-medium">
+    <article
+      className={`${cardSurface} group flex flex-col p-6 transition-shadow hover:shadow-medium`}
+    >
       <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-lg bg-primary-soft text-accent">
         {icon}
       </div>

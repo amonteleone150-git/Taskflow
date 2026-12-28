@@ -42,6 +42,7 @@ export function LogoutButton({
     } finally {
       // Ricarica completa: azzera eventuali stati client e applica subito
       // la rimozione del cookie di sessione.
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
       window.location.assign("/login");
     }
   }

@@ -2,13 +2,15 @@
 
 import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
+import { buttonClass } from "@/components/ui/button";
+import { cardSurface } from "@/components/ui/card";
 
 export function CTA() {
   const { data: session } = authClient.useSession();
   const user = session?.user;
 
   return (
-    <section className="rounded-2xl border border-border-subtle bg-surface p-8 text-center shadow-subtle">
+    <section className={`${cardSurface} rounded-2xl p-8 text-center`}>
       <h2 className="mb-2 font-display text-2xl font-bold tracking-[0.01em] text-foreground">
         {user ? "Riprendi da dove avevi lasciato" : "Pronto a iniziare?"}
       </h2>
@@ -19,7 +21,7 @@ export function CTA() {
       </p>
       <Link
         href={user ? "/dashboard" : "/register"}
-        className="inline-flex h-[38px] items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-subtle transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        className={buttonClass({ size: "sm" })}
       >
         {user ? "Vai alla dashboard" : "Crea il tuo account"}
       </Link>

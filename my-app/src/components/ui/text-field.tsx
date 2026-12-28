@@ -14,10 +14,10 @@ const normalBorder =
 const errorBorder =
   "border-error focus:border-error focus:shadow-[0_0_0_1px_var(--error)]";
 
-export const inputClass = fieldBase;
+export const inputClass = `${fieldBase} ${normalBorder}`;
 
 export const selectClass =
-  "h-[42px] rounded-lg border border-border bg-surface px-3 text-sm text-foreground outline-none transition-colors hover:border-input-hover focus:border-primary focus:shadow-[0_0_0_1px_var(--primary)]";
+  "h-[42px] rounded-lg border border-border bg-surface px-3 text-sm text-foreground outline-none transition-colors hover:border-input-hover focus:border-primary focus:shadow-[0_0_0_1px_var(--primary)] disabled:cursor-not-allowed disabled:border-border-subtle disabled:bg-background disabled:text-subtle";
 
 export const textareaClass =
   "w-full resize-none rounded-lg border border-border bg-surface px-3.5 py-2.5 text-sm text-foreground outline-none transition-colors placeholder:text-subtle hover:border-input-hover focus:border-primary focus:shadow-[0_0_0_1px_var(--primary)]";

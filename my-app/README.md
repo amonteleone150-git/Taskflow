@@ -67,10 +67,22 @@ Non c'è persistenza DB di task ed eventi, né migrazioni o modifiche allo schem
 ## Script disponibili
 
 ```bash
-npm run dev     # Avvia il server di sviluppo (Turbopack)
-npm run build   # Build di produzione
-npm run start   # Avvia il server di produzione
+npm run dev        # Avvia il server di sviluppo (Turbopack)
+npm run build      # Build di produzione
+npm run start      # Avvia il server di produzione
+npm run typecheck  # Controllo dei tipi TypeScript
+npm run lint       # Analisi statica con ESLint
+npm test           # Test unitari (node:test + tsx)
 ```
+
+### Test
+
+I test unitari coprono la logica pura di task, calendario, filtri e form eventi:
+
+- `src/lib/tasks.test.ts`
+- `src/lib/calendar.test.ts`
+- `src/components/tasks/task-selectors.test.ts`
+- `src/components/calendar/event-form.test.ts`
 
 ## Prisma
 
@@ -86,11 +98,19 @@ L'interfaccia segue le specifiche di `DESIGN.md` (colori, font, spaziature, comp
 
 ## Deploy
 
-Il deploy più semplice è su [Vercel](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme), che supporta nativamente Next.js.
+Il progetto è configurato per il deploy su **Netlify** tramite `netlify.toml`
+nella root del repository (`base = "my-app"`, plugin `@netlify/plugin-nextjs`).
+
+Variabili d'ambiente richieste:
+
+- `DATABASE_URL` — connessione PostgreSQL usata da Prisma a runtime
+- `DIRECT_URL` — connessione diretta usata da `prisma7.config.ts` per le migrazioni
+- `BETTER_AUTH_SECRET` — segreto di firma delle sessioni Better Auth
+- `BETTER_AUTH_URL` — URL pubblico dell'app (es. `http://localhost:3000` in sviluppo, il dominio Netlify in produzione)
 
 ## Note
 
-- `.env` contiene `DATABASE_URL` e `BETTER_AUTH_SECRET`; non committarlo né condividerlo.
+- `.env` contiene i segreti; non committarlo né condividerlo.
 - Il file `AGENTS.md` viene gestito automaticamente da `next dev`; includerlo nei commit mantiene il repository pulito.
 
 ## Learn More

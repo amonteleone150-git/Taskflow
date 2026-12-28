@@ -1,118 +1,178 @@
-# DocuForge Design System
+# Taskflow Design System
 
 ## Overview
 
-DocuForge is a clean, readable, and navigation-rich design system tailored for API documentation and developer docs sites. It pairs generous whitespace with a structured sidebar navigation, optimized for scanning long reference pages and code examples. The blue-purple-gray palette keeps the interface professional while highlighting interactive elements and syntax. Every component supports both light reading and deep-focus code study.
+Taskflow uses a clean, readable interface focused on everyday task management and
+calendar planning. The palette is blue-purple-gray, with blue reserved for
+interactive elements and navigation, purple for secondary accents, and semantic
+colors for states. Every token is defined in `src/app/globals.css` and supports
+both light and dark themes.
 
 ---
 
 ## Colors
 
-- **Primary** (#2563EB): Blue — links, active nav items, primary CTAs
-- **Secondary** (#7C3AED): Purple — syntax accents, version badges, API methods
-- **Tertiary** (#6B7280): Gray — body text, secondary info, metadata
-- **Background** (#FAFAFA): Page background
-- **Surface** (#FFFFFF): Content area, cards, panels
-- **Success** (#16A34A): GET method badge, 2xx responses
-- **Warning** (#CA8A04): Deprecated endpoints, rate limits
-- **Error** (#DC2626): DELETE method badge, error responses
-- **Info** (#2563EB): Info callouts, note blocks
+Light theme values (`:root` in `globals.css`):
 
-## Typography
+- **Primary** (`#2563EB`): links, active navigation, primary CTAs
+- **Primary hover** (`#1D4ED8`)
+- **Primary soft** (`#EFF6FF`): active navigation background, subtle highlights
+- **Secondary** (`#7C3AED`): non-interactive accents
+- **Foreground** (`#18181B`): main text
+- **Muted** (`#6B7280`): body copy and metadata
+- **Muted strong** (`#52525B`): labels and secondary actions
+- **Subtle** (`#71717A`): helper text and captions
+- **Background** (`#FAFAFA`): page background
+- **Surface** (`#FFFFFF`): cards, panels, inputs
+- **Surface muted** (`#F4F4F5`): hovers, segmented controls
+- **Border** (`#E4E4E7`) / **Border subtle** (`#F4F4F5`) / **Input hover** (`#D4D4D8`)
+- **Success** (`#16A34A`) / **Success soft** (`#F0FDF4`)
+- **Warning** (`#CA8A04`) / **Warning soft** (`#FFF7ED`)
+- **Error** (`#DC2626`) / **Error strong** (`#B91C1C`) / **Error soft** (`#FEF2F2`)
 
-- **Headline Font**: Plus Jakarta Sans
-- **Body Font**: Inter
-- **Mono Font**: Fira Code
-
-- **Display**: Plus Jakarta Sans 40px extra-bold, 1.15 line height, 0.02em tracking
-- **Headline**: Plus Jakarta Sans 30px bold, 1.2 line height, 0.01em tracking
-- **Subhead**: Plus Jakarta Sans 22px semibold, 1.3 line height
-- **Body Large**: Inter 18px regular, 1.7 line height
-- **Body**: Inter 16px regular, 1.7 line height
-- **Body Small**: Inter 14px regular, 1.6 line height, 0.01em tracking
-- **Caption**: Inter 12px medium, 1.4 line height, 0.02em tracking
-- **Overline**: Inter 11px semibold, 1.4 line height, 0.08em tracking
-- **Code**: Fira Code 14px regular, 1.7 line height
+Dark theme values are defined under `.dark` using the same token names, so
+components only consume semantic tokens (for example `bg-surface`, `text-muted`,
+`border-border`) and never hard-code colors.
 
 ---
 
-## Spacing
+## Typography
 
-- **Base unit:** 8px
-- **Scale:** `4px / 8px / 16px / 24px / 32px / 48px / 64px / 96px`
-- **Component padding:** Buttons `10px 20px`, Cards 24px, Inputs `10px 14px`
-- **Section spacing:** 48px between docs sections, 64px for page-level breaks
-- **Sidebar width:** 280px fixed, 16px internal padding
-- **Content max-width:** 768px for prose, 100% for code blocks
+- **Display / UI headings**: Plus Jakarta Sans (`--font-display`)
+- **Body**: Inter (`--font-sans`)
+- **Code and numeric counters**: Fira Code (`--font-mono`)
 
-## Border Radius
+Sizes in use:
 
-- **None** (0px): Dividers, full-width banners
-- **Small** (4px): Inline code, small badges
-- **Medium** (8px): Cards, buttons, inputs, panels
-- **Large** (12px): Code blocks, callout boxes
-- **XL** (16px): Feature cards, hero sections
-- **Full** (9999px): Pills, version badges, avatars
+- **Display**: 40px extra-bold, 1.15 line height, 0.02em tracking
+- **Page headline**: 30px bold, 1.2 line height, 0.01em tracking
+- **Subhead**: 22px semibold, 1.3 line height
+- **Body large**: 18px regular, 1.7 line height
+- **Body**: 16px regular, 1.7 line height
+- **Body small**: 14px regular, 1.6 line height
+- **Caption**: 12px medium, 1.4 line height
+- **Overline**: 11px semibold, uppercase, 0.08em tracking
+
+---
+
+## Spacing and layout
+
+- **Base unit**: 8px; scale `4 / 8 / 16 / 24 / 32 / 48 / 64 / 96px`
+- **Content max-width**: `max-w-3xl` for task, dashboard and info pages;
+  `max-w-5xl` for the calendar; `max-w-md` for auth pages
+- **Card padding**: 24px (`p-6`), compact cards 16px (`p-4`)
+- **Button padding**: medium `10px 20px`, small `8px 14px`, large `14px 28px`
+- **Input height**: 42px, radius 8px
+
+---
+
+## Border radius
+
+- **Small** (4px): badges, calendar events, inline controls
+- **Medium** (8px): cards, buttons, inputs, panels
+- **Large** (12px): popovers, modal containers
+- **XL** (16px): hero/CTA cards
+- **Full** (9999px): pills, avatars, color swatches, progress bars
+
+---
 
 ## Elevation
 
-- **Subtle**: 1px offset, 2px blur, #000000 at 4%. Cards at rest, table rows.
-- **Medium**: 4px offset, 12px blur, #000000 at 6%. Hovered cards, dropdowns.
-- **Large**: 12px offset, 32px blur, #000000 at 10%. Modals, expanded panels.
-- **Overlay**: 9999px ring #000000 at 35%. Backdrop behind modals.
-- **Code**: inset 1px ring #E4E4E7. Code block inset border.
+- **Subtle**: `0 1px 2px rgb(0 0 0 / 0.04)` — cards at rest
+- **Medium**: `0 4px 12px rgb(0 0 0 / 0.06)` — hovered cards, dropdowns
+- **Large**: `0 12px 32px rgb(0 0 0 / 0.1)` — modals and popovers
+- **Overlay**: `bg-black/35` in light theme, `dark:bg-black/60` in dark theme
+
+---
 
 ## Components
 
 ### Buttons
-- **Primary**: #2563EB fill, #FFFFFF text, no border. Hover: #1D4ED8 bg.
-- **Secondary**: #FFFFFF fill, #2563EB text, 1px #2563EB border. Hover: #EFF6FF bg.
-- **Ghost**: Transparent fill, #52525B text, no border. Hover: #F4F4F5 bg.
-- **Destructive**: #DC2626 fill, #FFFFFF text, no border. Hover: #B91C1C bg.
-- **Sizes**: Small `32px h / 8px 14px pad`, Medium `38px h / 10px 20px pad`, Large `46px h / 14px 28px pad`
-- **Disabled**: 40% opacity, disabled cursor, no hover transition
-- **Copy button**: Ghost style with clipboard icon, 8px radius, appears on code block hover
+
+Defined in `src/components/ui/button.tsx` with `buttonClass()` helper for links
+styled as buttons.
+
+- **Primary**: primary fill, white text, `hover:bg-primary-hover`
+- **Secondary**: surface fill, primary border and text, `hover:bg-primary-soft`
+- **Outline**: surface fill, border, muted text
+- **Ghost**: transparent fill, muted text, `hover:bg-surface-muted`
+- **Danger**: error fill, white text
+- **Sizes**: `sm` (38px), `md` (42px), `lg` (46px), `responsive` (full width on
+  mobile, 38px auto on `sm+`)
+- **Disabled**: 40% opacity, not-allowed cursor
+- All interactive elements use visible `focus-visible` outlines.
 
 ### Cards
-- **Default**: #FFFFFF fill, 1px #F4F4F5 border, 1px offset, 2px blur, #000000 at 4% shadow. Hover: shadow transitions to Medium.
-- **Elevated**: #FFFFFF fill, no border, 4px offset, 12px blur, #000000 at 6% shadow. Hover: shadow transitions to Large.
-Padding: 24px. Border radius: 8px.
+
+Defined in `src/components/ui/card.tsx` via `Card` and the `cardSurface` class
+(`rounded-lg border border-border-subtle bg-surface shadow-subtle`).
+Hoverable cards add `transition-shadow hover:shadow-medium`.
 
 ### Inputs
-- **Default**: 1px #E4E4E7 border, #FFFFFF fill, #52525B label color.
-- **Hover**: 1px #D4D4D8 border, #FFFFFF fill, #52525B label color.
-- **Focus**: 2px #2563EB border, #FFFFFF fill, #2563EB label color.
-- **Error**: 2px #DC2626 border, #FFFFFF fill, #DC2626 label color.
-- **Disabled**: 1px #F4F4F5 border, #FAFAFA fill, #A1A1AA label color.
-** Inter 14px/500, positioned above with 6px gap **label, ** Inter 12px/400 in #71717A, error helper in #DC2626 **helper text, ** 8px radius, magnifying glass icon prefix, #F4F4F5 background, full-width in sidebar **search input.
 
-### Chips
-- **Filter**: #F4F4F5 fill, #52525B text, no border, 4px radius.
-- **Status**: varies fill, varies text, no border, 4px radius.
-- **Method badges**: GET #F0FDF4 bg / #16A34A text, POST #EFF6FF bg / #2563EB text, PUT #FFF7ED bg / #CA8A04 text, DELETE #FEF2F2 bg / #DC2626 text. All use Fira Code 12px/500.
+Defined in `src/components/ui/text-field.tsx` (`TextField`, `Textarea`,
+`inputClass`, `selectClass`).
 
-### Lists
-Inter 14px/400 for nav, 16px/400 for content lists text. 40px (sidebar nav), 48px (parameter lists) row height, 1px #F4F4F5 divider, #F4F4F5 hover background, #EFF6FF background, #2563EB text, 2px #2563EB left border active/selected, indent 16px per level, max 3 levels sidebar nav depth.
+- Default: 1px `border`, surface fill
+- Hover: 1px `input-hover`
+- Focus: primary border with a 1px primary ring
+- Error: error border/ring and error helper text
+- Disabled: subtle border, page background, subtle text
+- Labels sit above the field with 6px gap; errors/helpers are linked via
+  `aria-describedby` and `aria-invalid`.
 
-### Checkboxes
-16px square, 4px radius, 1.5px #D4D4D8 border. 8px label gap. Checked: #2563EB fill, white checkmark. Indeterminate: #2563EB fill, white dash. Disabled: #F4F4F5 fill, #E4E4E7 border.
+### Badges and chips
 
-### Radio Buttons
-16px circle, 1.5px #D4D4D8 border. 8px label gap. Selected: #2563EB outer ring, #2563EB inner dot (6px). Disabled: #F4F4F5 fill, #E4E4E7 border.
+- **Badge**: pill with primary-soft background, primary-15 border, uppercase
+  11px semibold accent text.
+- **Priority chips**: 4px radius, semantic soft background and strong text
+  (`success`, `warning`, `error`).
+- **Filter tabs**: segmented control on `surface-muted`; active item uses
+  `bg-primary-soft text-accent`.
+- **Event colors**: blue, green, yellow, red, purple, pink, orange, teal via
+  `eventColorOptions`; each event color is shown in the picker and legend.
 
-### Tooltips
-#18181B fill, #FFFFFF, Inter 12px/400 text, 6px border radius, 4px offset, 12px blur, #000000 at 15% shadow. `4px/10px` padding, 5px CSS triangle arrow, 280px max width.
+### Lists and checkboxes
+
+- Task rows use 1px `border-subtle` dividers, hover `surface-muted`, and
+  compact inline actions that appear on hover/focus on desktop.
+- Checkboxes are 16px with 4px radius and 1.5px `input-hover` border; checked
+  state uses primary fill and white checkmark.
+- Progress bar: 8px tall pill track with primary fill and accessible
+  `role="progressbar"` values.
+
+### Modal
+
+Event create/edit modal uses a fixed overlay, surface panel with `shadow-large`,
+`rounded-2xl`, and scrolls inside `max-h-[calc(100dvh-...)]` on small screens.
+Primary action is on the right; cancel and delete use secondary/danger styles.
+
+### Calendar
+
+FullCalendar views are styled through `src/components/calendar/fullcalendar.css`
+using the same semantic tokens: borders, surface backgrounds, today highlight,
+event chips, list/agenda rows, popovers and weekday headers all follow light
+and dark themes.
+
+### Theme
+
+The theme is applied before paint by an inline script in `src/app/layout.tsx`
+using the `taskflow-theme` localStorage key. `ThemeToggle` updates the
+`dark` class on `<html>` and saves the chosen theme.
+
 ---
 
 ## Do's and Don'ts
 
-1. **Do** use Fira Code for all code examples, inline code, and method badges.
-2. **Do** maintain a 768px max-width for prose content to ensure optimal reading comfort.
-3. **Do** use the method badge color system consistently across all API endpoint references.
-4. **Don't** mix purple and blue in the same interactive context; blue is for navigation, purple for syntax.
-5. **Don't** hide the sidebar on desktop; persistent navigation is critical for docs usability.
-6. **Don't** use shadows on code blocks; use the inset border style instead.
-7. **Do** provide a search input at the top of the sidebar with keyboard shortcut hints.
-8. **Don't** use overline or caption sizes for code; 14px is the minimum for code readability.
-9. **Do** use generous line height (1.7) for both prose and code to support scanning.
-10. **Don't** place interactive buttons inside code blocks beyond the copy action.
+1. **Do** consume semantic tokens from `globals.css` instead of raw hex values
+   in components.
+2. **Do** reuse the primitives in `src/components/ui/` (`Button`, `IconButton`,
+   `Card`, `Badge`, `TextField`, icons).
+3. **Do** keep blue for interactive/navigation elements and purple for accents.
+4. **Do** provide visible focus styles, labels and `aria-*` attributes for all
+   controls.
+5. **Do** keep body text at comfortable line heights (1.6–1.7).
+6. **Don't** nest interactive elements (for example a button inside a link).
+7. **Don't** hide essential actions behind hover-only states on touch devices.
+8. **Don't** introduce colors or shadows outside the token scale without
+   updating `globals.css` and this document.

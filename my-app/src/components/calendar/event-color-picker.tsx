@@ -1,5 +1,6 @@
 import { eventColorOptions } from "@/lib/calendar";
 import type { EventFormData } from "@/components/calendar/event-form";
+import { CheckIcon } from "@/components/ui/icons";
 
 type EventColorPickerProps = {
   value: EventFormData["color"];
@@ -28,40 +29,12 @@ export function EventColorPicker({ value, onChange }: EventColorPickerProps) {
           >
             {value === opt.value && (
               <span className="absolute inset-0 flex items-center justify-center text-white">
-                <svg
-                  aria-hidden
-                  viewBox="0 0 12 12"
-                  fill="none"
-                  className="h-3 w-3"
-                  stroke="currentColor"
-                  strokeWidth={2.2}
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M2.5 6.5 5 9l4.5-5.5" />
-                </svg>
+                <CheckIcon className="h-3 w-3" />
               </span>
             )}
           </button>
         ))}
       </div>
     </div>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg
-      aria-hidden
-      viewBox="0 0 12 12"
-      fill="none"
-      className="h-3 w-3"
-      stroke="currentColor"
-      strokeWidth={2.2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M2.5 6.5 5 9l4.5-5.5" />
-    </svg>
   );
 }

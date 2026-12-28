@@ -11,10 +11,14 @@ export function usePersistedTasks(userId: string) {
   const loaded = loadedFor === userId;
 
   // Caricamento iniziale dei soli task dell'utente corrente.
+  // Avviene dopo il mount perché localStorage non esiste lato server:
+  // impostare lo stato durante il render causerebbe mismatch di idratazione.
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     setTasks(loadTasks(userId) ?? seedTasks);
     setLoadedFor(userId);
   }, [userId]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   // Persistenza ad ogni modifica, solo dopo aver caricato i dati dell'utente.
   useEffect(() => {

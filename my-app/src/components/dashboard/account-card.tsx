@@ -1,4 +1,5 @@
 import { LogoutButton } from "@/components/auth/logout-button";
+import { cardSurface } from "@/components/ui/card";
 
 type AccountCardProps = {
   user: {
@@ -11,7 +12,7 @@ export function AccountCard({ user }: AccountCardProps) {
   const initial = user.name.trim().charAt(0).toUpperCase() || "?";
 
   return (
-    <section className="rounded-lg border border-border-subtle bg-surface p-6 shadow-subtle">
+    <section className={`${cardSurface} p-6`}>
       <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-4">
           <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-primary-soft font-display text-lg font-bold text-accent">

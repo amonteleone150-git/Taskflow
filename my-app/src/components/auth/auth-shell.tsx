@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Card } from "@/components/ui/card";
 
 type AuthShellProps = {
   overline: string;
@@ -35,9 +36,7 @@ export function AuthShell({
           </p>
         </header>
 
-        <div className="rounded-lg border border-border-subtle bg-surface p-6 shadow-subtle">
-          {children}
-        </div>
+        <Card className="p-6">{children}</Card>
 
         <div className="mt-6 text-center text-sm leading-[1.6] text-muted">
           {footer}

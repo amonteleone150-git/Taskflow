@@ -1,3 +1,5 @@
+import { cardSurface } from "@/components/ui/card";
+
 type TaskStatsProps = {
   remaining: number;
   completed: number;
@@ -6,7 +8,7 @@ type TaskStatsProps = {
 
 export function TaskStats({ remaining, completed, progress }: TaskStatsProps) {
   return (
-    <div className="rounded-lg border border-border-subtle bg-surface px-5 py-4 shadow-subtle">
+    <div className={`${cardSurface} px-5 py-4`}>
       <div className="flex items-center justify-between text-sm text-muted">
         <span className="tabular-nums">
           <span className="font-medium text-foreground">{remaining}</span> da

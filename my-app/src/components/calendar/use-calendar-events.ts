@@ -34,12 +34,16 @@ export function useCalendarEvents(userId: string) {
   const loaded = loadedFor === userId;
 
   // Caricamento iniziale dei soli eventi dell'utente corrente.
+  // Avviene dopo il mount perché localStorage non esiste lato server:
+  // impostare lo stato durante il render causerebbe mismatch di idratazione.
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     setEvents(loadEvents(userId));
     setLoadedFor(userId);
     setModalOpen(false);
     setEditingEvent(null);
   }, [userId]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   // Persistenza ad ogni modifica, solo dopo aver caricato i dati dell'utente.
   useEffect(() => {

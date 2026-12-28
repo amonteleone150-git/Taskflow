@@ -2,9 +2,9 @@ import {
   CheckIcon,
   TrashIcon,
   PencilIcon,
-  CloseIcon,
 } from "@/components/ui/icons";
 import { IconButton } from "@/components/ui/icon-button";
+import { inputClass } from "@/components/ui/text-field";
 import { priorityLabels, priorityStyles, type Task } from "@/lib/tasks";
 
 type TaskItemProps = {
@@ -56,7 +56,7 @@ export function TaskItem({
             if (event.key === "Enter") onCommitEdit();
             if (event.key === "Escape") onCancelEdit();
           }}
-          className="h-9 flex-1 rounded-lg border border-border bg-surface px-3 text-sm text-foreground outline-none transition-colors focus:border-primary focus:shadow-[0_0_0_1px_var(--primary)]"
+          className={`${inputClass} h-9 flex-1`}
         />
       ) : (
         <button

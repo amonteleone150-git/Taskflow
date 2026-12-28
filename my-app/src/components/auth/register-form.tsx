@@ -49,6 +49,7 @@ export function RegisterForm() {
 
       // Navigazione completa per applicare subito il cookie di sessione creato
       // dalla registrazione.
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
       window.location.assign("/dashboard");
     } catch {
       setFormError(

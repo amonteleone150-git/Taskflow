@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fira_Code, Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { InlineScript } from "@/components/inline-script";
 import { SiteHeader } from "@/components/layout/site-header";
 
 const inter = Inter({
@@ -21,13 +22,35 @@ const firaCode = Fira_Code({
   display: "swap",
 });
 
+const description =
+  "Taskflow è una piccola app di gestione attività costruita con Next.js: priorità, filtri e salvataggio locale.";
+
 export const metadata: Metadata = {
+  applicationName: "Taskflow",
   title: {
     default: "Taskflow",
     template: "%s · Taskflow",
   },
-  description:
-    "Taskflow è una piccola app di gestione attività costruita con Next.js: priorità, filtri e salvataggio locale.",
+  description,
+  openGraph: {
+    type: "website",
+    locale: "it_IT",
+    siteName: "Taskflow",
+    title: "Taskflow",
+    description,
+  },
+  twitter: {
+    card: "summary",
+    title: "Taskflow",
+    description,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+  ],
 };
 
 // Applicato prima del paint per evitare il flash di tema errato.
@@ -41,7 +64,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${inter.variable} ${plusJakartaSans.variable} ${firaCode.variable} h-full antialiased`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <InlineScript html={themeScript} />
       </head>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <SiteHeader />

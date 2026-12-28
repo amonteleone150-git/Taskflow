@@ -7,7 +7,9 @@ import interactionPlugin from "@fullcalendar/interaction";
 import listPlugin from "@fullcalendar/list";
 import "./fullcalendar.css";
 import { CalendarToolbar } from "@/components/calendar/calendar-toolbar";
+import { ColorLegend } from "@/components/calendar/color-legend";
 import { EventModal } from "@/components/calendar/event-modal";
+import { cardSurface } from "@/components/ui/card";
 import { useCalendarEvents } from "@/components/calendar/use-calendar-events";
 import { useCalendarView } from "@/components/calendar/use-calendar-view";
 
@@ -72,10 +74,10 @@ export function CalendarBoard({ userId }: { userId: string }) {
       />
 
       {/* FullCalendar */}
-      <div className="overflow-hidden rounded-lg border border-border-subtle bg-surface shadow-subtle">
+      <div className={`${cardSurface} overflow-hidden`}>
         <FullCalendar
           ref={calendarRef}
-          plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin, listPlugin] as any}
+          plugins={[dayGridPlugin, timeGridPlugin, interactionPlugin, listPlugin]}
           initialView={view}
           events={fcEvents}
           locale="it"
@@ -101,6 +103,8 @@ export function CalendarBoard({ userId }: { userId: string }) {
           datesSet={handleDatesSet}
         />
       </div>
+
+      <ColorLegend />
 
       {/* Modal per creare/modificare eventi */}
       {modalOpen && (

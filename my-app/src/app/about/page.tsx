@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { buttonClass } from "@/components/ui/button";
+import { cardSurface } from "@/components/ui/card";
 
 export default function AboutPage() {
   return (
@@ -14,7 +16,7 @@ export default function AboutPage() {
           </p>
         </header>
 
-        <section className="rounded-lg border border-border-subtle bg-surface p-6 shadow-subtle">
+        <section className={`${cardSurface} p-6`}>
           <h2 className="mb-4 font-display text-[22px] font-semibold tracking-[0.01em] text-foreground">
             Caratteristiche
           </h2>
@@ -30,7 +32,7 @@ export default function AboutPage() {
           </ul>
         </section>
 
-        <section className="rounded-lg border border-border-subtle bg-surface p-6 shadow-subtle">
+        <section className={`${cardSurface} p-6`}>
           <h2 className="mb-4 font-display text-[22px] font-semibold tracking-[0.01em] text-foreground">
             Tecnologie
           </h2>
@@ -62,16 +64,13 @@ export default function AboutPage() {
           </ul>
         </section>
 
-        <section className="rounded-lg border border-border-subtle bg-surface p-6 text-center shadow-subtle">
+        <section className={`${cardSurface} p-6 text-center`}>
           <p className="text-[15px] leading-[1.7] text-muted">
             Progetto didattico per esplorare le basi dello sviluppo full-stack
             moderno.
           </p>
           <div className="mt-4">
-            <Link
-              href="/tasks"
-              className="inline-flex h-[38px] items-center justify-center gap-2 rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-subtle transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-            >
+            <Link href="/tasks" className={buttonClass({ size: "sm" })}>
               Vai alle attività →
             </Link>
           </div>

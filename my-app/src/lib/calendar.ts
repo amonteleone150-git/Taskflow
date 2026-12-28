@@ -80,32 +80,3 @@ export function updateEvent(events: CalendarEvent[], id: string, updates: Partia
 export function deleteEvent(events: CalendarEvent[], id: string): CalendarEvent[] {
   return events.filter((event) => event.id !== id);
 }
-
-export function toggleEventCompletion(events: CalendarEvent[], id: string): CalendarEvent[] {
-  return events.map((event) =>
-    event.id === id ? { ...event, allDay: !event.allDay } : event
-  );
-}
-
-export const ITALIAN_LOCALE = {
-  code: "it",
-  week: {
-    dow: 1, // Monday is the first day of the week
-    doy: 4, // The week that contains Jan 4th is the first week of the year
-  },
-  buttonText: {
-    prev: "Prec",
-    next: "Succ",
-    prevYear: "Anno prec",
-    nextYear: "Anno succ",
-    today: "Oggi",
-    month: "Mese",
-    week: "Settimana",
-    day: "Giorno",
-    list: "Agenda",
-  },
-  weekText: "Set",
-  allDayText: "Tutto il giorno",
-  moreLinkText: "altri",
-  noEventsText: "Nessun evento da mostrare",
-};

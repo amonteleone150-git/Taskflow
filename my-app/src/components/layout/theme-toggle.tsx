@@ -10,6 +10,9 @@ export function ThemeToggle() {
   const [theme, setTheme] = useState<Theme>("light");
   const [ready, setReady] = useState(false);
 
+  // Sincronizza lo stato con il tema applicato prima del paint dallo script
+  // inline in layout.tsx. Avviene dopo il mount per evitare mismatch SSR.
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
     const stored = localStorage.getItem(STORAGE_KEY);
     const prefersDark =
@@ -23,6 +26,7 @@ export function ThemeToggle() {
     setTheme(initial);
     setReady(true);
   }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   useEffect(() => {
     if (!ready) return;

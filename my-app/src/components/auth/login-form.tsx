@@ -42,6 +42,7 @@ export function LoginForm() {
 
       // Navigazione completa: garantisce che il server veda subito il nuovo
       // cookie di sessione e azzera lo stato del form.
+      // eslint-disable-next-line @next/next/no-location-assign-relative-destination
       window.location.assign("/dashboard");
     } catch {
       setFormError(

@@ -2,6 +2,8 @@ import {
   ChevronLeftIcon,
   ChevronRightIcon,
 } from "@/components/layout/calendar-toolbar-icons";
+import { Button } from "@/components/ui/button";
+import { cardSurface } from "@/components/ui/card";
 
 export type CalendarView =
   | "dayGridMonth"
@@ -35,7 +37,7 @@ export function CalendarToolbar({
   onCreate,
 }: CalendarToolbarProps) {
   return (
-    <div className="flex flex-col gap-3 rounded-lg border border-border-subtle bg-surface p-3 shadow-subtle sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-4">
+    <div className={`${cardSurface} flex flex-col gap-3 p-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:p-4`}>
       <div className="flex items-baseline gap-2">
         <h2 className="font-display text-lg font-semibold tracking-[0.01em] text-foreground sm:text-[22px]">
           Calendario
@@ -88,13 +90,9 @@ export function CalendarToolbar({
           ))}
         </div>
 
-        <button
-          type="button"
-          onClick={onCreate}
-          className="h-[38px] w-full rounded-lg bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-subtle transition-colors hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary sm:w-auto"
-        >
+        <Button type="button" size="responsive" onClick={onCreate}>
           Nuovo evento
-        </button>
+        </Button>
       </div>
     </div>
   );

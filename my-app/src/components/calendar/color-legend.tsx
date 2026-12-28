@@ -1,8 +1,9 @@
 import { eventColorOptions } from "@/lib/calendar";
+import { cardSurface } from "@/components/ui/card";
 
 export function ColorLegend() {
   return (
-    <div className="rounded-lg border border-border-subtle bg-surface p-4 shadow-subtle">
+    <div className={`${cardSurface} p-4`}>
       <h3 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.08em] text-subtle">
         Legenda colori
       </h3>

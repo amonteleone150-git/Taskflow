@@ -3,6 +3,7 @@ import { EventColorPicker } from "@/components/calendar/event-color-picker";
 import { EventDescriptionField } from "@/components/calendar/event-description-field";
 import { EventBasicsFields } from "@/components/calendar/event-form-fields";
 import { Button } from "@/components/ui/button";
+import { CloseIcon } from "@/components/ui/icons";
 import { IconButton } from "@/components/ui/icon-button";
 
 type EventModalProps = {
@@ -32,19 +33,8 @@ export function EventModal({
             {editing ? "Modifica evento" : "Nuovo evento"}
           </h3>
           <IconButton variant="muted" onClick={onClose} aria-label="Chiudi">
-          <svg
-            aria-hidden
-            viewBox="0 0 16 16"
-            fill="none"
-            className="h-4 w-4"
-            stroke="currentColor"
-            strokeWidth={1.8}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <path d="m4 4 8 8M12 4l-8 8" />
-          </svg>
-        </IconButton>
+            <CloseIcon />
+          </IconButton>
         </div>
 
         <form onSubmit={onSubmit} className="space-y-4">
@@ -92,22 +82,5 @@ export function EventModal({
         </form>
       </div>
     </div>
-  );
-}
-
-function CloseIcon() {
-  return (
-    <svg
-      aria-hidden
-      viewBox="0 0 16 16"
-      fill="none"
-      className="h-4 w-4"
-      stroke="currentColor"
-      strokeWidth={1.8}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="m4 4 8 8M12 4l-8 8" />
-    </svg>
   );
 }

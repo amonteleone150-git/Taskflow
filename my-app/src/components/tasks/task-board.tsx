@@ -5,6 +5,7 @@ import { TaskForm } from "@/components/tasks/task-form";
 import { TaskItem } from "@/components/tasks/task-item";
 import { TaskStats } from "@/components/tasks/task-stats";
 import { useTasks } from "@/components/tasks/use-tasks";
+import { cardSurface } from "@/components/ui/card";
 
 export function TaskBoard({ userId }: { userId: string }) {
   const {
@@ -57,7 +58,7 @@ export function TaskBoard({ userId }: { userId: string }) {
       />
 
       {visible.length > 0 && (
-        <ul className="flex flex-col overflow-hidden rounded-lg border border-border-subtle bg-surface shadow-subtle">
+        <ul className={`${cardSurface} flex flex-col overflow-hidden`}>
           {visible.map((task) => (
             <TaskItem
               key={task.id}
